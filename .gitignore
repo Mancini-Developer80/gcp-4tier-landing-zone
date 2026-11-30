@@ -1,0 +1,19 @@
+# Local environment files with real organization / project / billing IDs
+gcloud-runbooks/env.sh
+*.local.sh
+
+# Terraform workspace and state files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+*.auto.tfvars
+!*.tfvars.example
+
+# Service account keys and private key material
+*service-account*.json
+*-sa-key.json
+credentials*.json
+*.key
+*.pem
