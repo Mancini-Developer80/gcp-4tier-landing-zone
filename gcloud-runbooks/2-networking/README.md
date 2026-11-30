@@ -19,3 +19,82 @@ Centralized network perimeter inside `fldr-lz-lab-showcase` (`509789588399`) con
 ## Runbooks
 
 1. `01-shared-vpc-host.sh` — Enables Compute Engine and Shared VPC Host, creates the custom VPC, regional subnets, baseline firewall rules, and Cloud Router.
+
+## Manual `gcloud` Command Chain (No Automation)
+
+Execute the commands in sequence on the target project (`prj-lz-lab-seed`) and region (`europe-west3`):
+
+```bash
+# 1. Verify target project and folder context
+gcloud projects describe prj-lz-lab-seed
+gcloud resource-manager folders describe 509789588399
+
+# 2. Grant Shared VPC Admin role on the showcase folder (required before enabling XPN host)
+gcloud resource-manager folders add-iam-policy-binding 509789588399 \
+  --member="user:$(gcloud config get-value account)" \
+  --role="roles/compute.xpnAdmin"
+
+# 3. Enable Compute Engine API
+gcloud services enable compute.googleapis.com \
+  --project=prj-lz-lab-seed
+
+# 4. Enable Shared VPC Host on the host project
+gcloud compute shared-vpc enable prj-lz-lab-seed
+
+# 5. Create custom Shared VPC with regional BGP routing
+gcloud compute networks create vpc-lz-lab-shared-hub \
+  --project=prj-lz-lab-seed \
+  --subnet-mode=custom \
+  --bgp-routing-mode=regional
+
+# 6. Create regional subnets in europe-west3
+gcloud compute networks subnets create snet-ew3-shared-mgmt \
+  --project=prj-lz-lab-seed \
+  --network=vpc-lz-lab-shared-hub \
+  --region=europe-west3 \
+  --range=10.10.0.0/24 \
+  --enable-private-ip-google-access \
+  --enable-flow-logs
+
+gcloud compute networks subnets create snet-ew3-dev-workloads \
+  --project=prj-lz-lab-seed \
+  --network=vpc-lz-lab-shared-hub \
+  --region=europe-west3 \
+  --range=10.20.0.0/24 \
+  --enable-private-ip-google-access \
+  --enable-flow-logs
+
+gcloud compute networks subnets create snet-ew3-prod-workloads \
+  --project=prj-lz-lab-seed \
+  --network=vpc-lz-lab-shared-hub \
+  --region=europe-west3 \
+  --range=10.30.0.0/24 \
+  --enable-private-ip-google-access \
+  --enable-flow-logs
+
+# 7. Create baseline ingress firewall rules (IAP & GCP Load Balancer Health Checks)
+gcloud compute firewall-rules create fw-allow-iap-ssh-rdp \
+  --project=prj-lz-lab-seed \
+  --network=vpc-lz-lab-shared-hub \
+  --direction=INGRESS \
+  --priority=1000 \
+  --action=ALLOW \
+  --rules=tcp:22,tcp:3389 \
+  --source-ranges=35.235.240.0/20 \
+  --description="Allow SSH/RDP via Identity-Aware Proxy (no public IPs)"
+
+gcloud compute firewall-rules create fw-allow-gcp-health-checks \
+  --project=prj-lz-lab-seed \
+  --network=vpc-lz-lab-shared-hub \
+  --direction=INGRESS \
+  --priority=1000 \
+  --action=ALLOW \
+  --rules=tcp \
+  --source-ranges=35.191.0.0/16,130.211.0.0/22 \
+  --description="Allow Google Cloud Load Balancer health checks"
+
+# 8. Create Cloud Router in europe-west3
+gcloud compute routers create cr-ew3-shared-nat \
+  --project=prj-lz-lab-seed \
+  --network=vpc-lz-lab-shared-hub \
+  --region=europe-west3
