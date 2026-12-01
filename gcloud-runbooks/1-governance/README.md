@@ -1,6 +1,6 @@
 # Tier 1 — Governance (Organization Policies)
 
-This tier enforces preventive guardrails on the isolated showcase folder `fldr-lz-lab-showcase` (`509789588399`), aligned with `europe-west3` (Frankfurt) and least-privilege identity practices.
+This tier enforces preventive guardrails on the isolated showcase folder `fldr-lz-lab-showcase` (`111111111111`), aligned with `europe-west3` (Frankfurt) and least-privilege identity practices.
 
 ## Enforced Guardrails
 

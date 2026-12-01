@@ -13,5 +13,5 @@ variable "region" {
 variable "folder_id" {
   description = "Target showcase folder numeric ID"
   type        = string
-  default     = "509789588399"
+  default     = "111111111111"
 }

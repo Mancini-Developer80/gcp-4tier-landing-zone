@@ -1,12 +1,12 @@
 # Tier 0 — Bootstrap
 
-This tier establishes the foundational control plane for the Google Cloud 4-Tier Landing Zone showcase under organization `maincloudlogic.de` (`98289122064`), targeting `europe-west3` (Frankfurt).
+This tier establishes the foundational control plane for the Google Cloud 4-Tier Landing Zone showcase under organization `maincloudlogic.de` (`000000000000`), targeting `europe-west3` (Frankfurt).
 
 ## Scope & Isolation Boundaries
 
-- **Isolated Folder (`fldr-lz-lab-showcase` / `509789588399`):** Isolates all showcase resources from existing workloads and keeps blast radius contained.
+- **Isolated Folder (`fldr-lz-lab-showcase` / `111111111111`):** Isolates all showcase resources from existing workloads and keeps blast radius contained.
 - **Seed Project (`prj-lz-lab-seed`):** Hosts bootstrap APIs, the Terraform remote state bucket, and the Terraform automation service account.
-- **Remote State Bucket (`bkt-lz-lab-tfstate-98289122064`):** Regional bucket in `europe-west3` with object versioning enabled, uniform bucket-level access, and public access prevention enforced.
+- **Remote State Bucket (`bkt-lz-lab-tfstate-000000000000`):** Regional bucket in `europe-west3` with object versioning enabled, uniform bucket-level access, and public access prevention enforced.
 - **Automation Identity (`sa-lz-lab-terraform@prj-lz-lab-seed.iam.gserviceaccount.com`):** Scoped with least-privilege IAM roles on the showcase folder, billing user access, state bucket access, and keyless impersonation (`roles/iam.serviceAccountTokenCreator`) for the admin identity. Organization policy administration (`roles/orgpolicy.policyAdmin`) is bound at the organization level as required by GCP.
 
 ## Runbooks

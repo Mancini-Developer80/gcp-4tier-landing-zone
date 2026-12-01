@@ -7,7 +7,7 @@ variable "project_id" {
 variable "folder_id" {
   description = "Showcase folder numeric ID governed by org policies"
   type        = string
-  default     = "509789588399"
+  default     = "111111111111"
 }
 
 variable "region" {

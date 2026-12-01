@@ -1,6 +1,6 @@
 # Tier 2 — Networking (Shared VPC Hub)
 
-Centralized network perimeter inside `fldr-lz-lab-showcase` (`509789588399`) configured for `europe-west3` (Frankfurt).
+Centralized network perimeter inside `fldr-lz-lab-showcase` (`111111111111`) configured for `europe-west3` (Frankfurt).
 
 ## Network Topology
 
@@ -27,10 +27,10 @@ Execute the commands in sequence on the target project (`prj-lz-lab-seed`) and r
 ```bash
 # 1. Verify target project and folder context
 gcloud projects describe prj-lz-lab-seed
-gcloud resource-manager folders describe 509789588399
+gcloud resource-manager folders describe 111111111111
 
 # 2. Grant Shared VPC Admin role on the showcase folder (required before enabling XPN host)
-gcloud resource-manager folders add-iam-policy-binding 509789588399 \
+gcloud resource-manager folders add-iam-policy-binding 111111111111 \
   --member="user:$(gcloud config get-value account)" \
   --role="roles/compute.xpnAdmin"
 

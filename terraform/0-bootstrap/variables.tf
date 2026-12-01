@@ -13,11 +13,11 @@ variable "region" {
 variable "org_id" {
   description = "GCP Organization ID"
   type        = string
-  default     = "98289122064"
+  default     = "000000000000"
 }
 
 variable "folder_id" {
   description = "Showcase folder numeric ID"
   type        = string
-  default     = "509789588399"
+  default     = "111111111111"
 }
